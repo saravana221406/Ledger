@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saravana_Acc</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f6f7f9;--c:#fff;--t:#1d2433;--m:#6b7385;--p:#0f766e;--b:#e2e5eb;--r:#c0392b}
 @media (prefers-color-scheme:dark){:root{--bg:#12161c;--c:#1c222b;--t:#eef1f5;--m:#9aa3b2;--p:#2dd4bf;--b:#2c3541;--r:#ff7b6b}}
@@ -235,4 +236,5 @@ async function fpUnlock(){try{if(!db)return;await navigator.credentials.get({pub
 function logout(){try{localStorage.removeItem(SK)}catch(e){}user=null;cur=null;login()}
 function boot(){load();if(db&&ls(FK)){login();fpUnlock();return}if(db&&ls(SK)){user=db.u;show();return}login()}
 boot();
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window)navigator.serviceWorker.register('sw.js')}catch(e){}
 </script></body></html>
